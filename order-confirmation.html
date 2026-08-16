@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Order Confirmation | Juju's Brand Clothing</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <nav class="navbar">
+
+            <a
+                href="index.html"
+                class="logo"
+            >
+                Juju's
+                <span>Brand Clothing</span>
+            </a>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a
+                        href="index.html"
+                        data-i18n="home"
+                    >
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="products.html"
+                        data-i18n="shop"
+                    >
+                        Shop
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <!-- LANGUAGE -->
+            <div class="language-switcher">
+
+                <span>🌐</span>
+
+                <select
+                    id="languageSelect"
+                    aria-label="Language"
+                >
+
+                    <option value="en">
+                        English
+                    </option>
+
+                    <option value="am">
+                        አማርኛ
+                    </option>
+
+                </select>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+    <main class="order-confirmation">
+
+        <section class="confirmation-card">
+
+
+            <!-- SUCCESS ICON -->
+            <div class="success-icon">
+                ✓
+            </div>
+
+
+            <p class="small-title">
+                JUJU'S BRAND CLOTHING
+            </p>
+
+
+            <h1 data-i18n="orderConfirmed">
+                Order Confirmed!
+            </h1>
+
+
+            <p
+                class="confirmation-description"
+                data-i18n="orderConfirmationDescription"
+            >
+                Thank you for your order!
+            </p>
+
+
+
+            <!-- ORDER NUMBER -->
+            <div class="order-number-box">
+
+                <span data-i18n="orderNumber">
+                    Order Number
+                </span>
+
+                <strong id="orderNumber">
+                    —
+                </strong>
+
+            </div>
+
+
+
+            <!-- ORDER DETAILS -->
+            <div
+                id="confirmationDetails"
+                class="confirmation-details"
+            >
+            </div>
+
+
+
+            <!-- ACTIONS -->
+            <div class="confirmation-actions">
+
+
+                <!-- COPY -->
+                <button
+                    id="copyOrderButton"
+                    class="secondary-action"
+                    type="button"
+                    data-i18n="copyOrder"
+                >
+                    Copy Order Details
+                </button>
+
+
+                <!-- TELEGRAM -->
+                <a
+                    id="telegramOrderButton"
+                    class="telegram-order-button"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    📱 Send Order to Juju
+                </a>
+
+
+                <!-- CONTINUE SHOPPING -->
+                <a
+                    href="products.html"
+                    class="checkout-button"
+                    data-i18n="continueShopping"
+                >
+                    Continue Shopping →
+                </a>
+
+            </div>
+
+
+
+            <!-- NOTE -->
+            <p
+                class="confirmation-note"
+                data-i18n="orderSavedNote"
+            >
+                Keep your order number so you can refer to
+                this order later.
+            </p>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/language.js"></script>
+
+    <script src="js/order-confirmation.js"></script>
+
+
+</body>
+
+</html>

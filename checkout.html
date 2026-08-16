@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>Checkout | Juju's Brand Clothing</title>
+
+    <link href="css/style.css" rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a class="logo" href="index.html">
+            Juju's <span>Brand Clothing</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a data-i18n="home" href="index.html">Home</a></li>
+            <li><a data-i18n="shop" href="products.html">Shop</a></li>
+            <li><a data-i18n="about" href="index.html#about">About</a></li>
+            <li><a data-i18n="contact" href="index.html#contact">Contact</a></li>
+        </ul>
+
+        <div class="language-switcher">
+            <span>🌐</span>
+
+            <select
+                aria-label="Language"
+                onchange="changeLanguage(this.value)"
+            >
+                <option value="en">English</option>
+                <option value="am">አማርኛ</option>
+            </select>
+        </div>
+
+        <a class="cart" data-i18n="cart" href="cart.html">
+            🛒 Cart
+        </a>
+
+    </nav>
+</header>
+
+
+<section class="checkout-header">
+
+    <p class="small-title">
+        JUJU'S BRAND CLOTHING
+    </p>
+
+    <h1 data-i18n="completeOrder">
+        Complete Your Order
+    </h1>
+
+    <p data-i18n="checkoutDescription">
+        Enter your information and choose how you would like to pay.
+    </p>
+
+</section>
+
+
+<main class="checkout-container">
+
+<form id="checkoutForm">
+
+
+<!-- CUSTOMER INFORMATION -->
+
+<section class="checkout-section">
+
+    <h2 data-i18n="customerInformation">
+        👤 Customer Information
+    </h2>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label
+                data-i18n="fullName"
+                for="fullName"
+            >
+                Full Name *
+            </label>
+
+            <input
+                data-i18n-placeholder="fullNamePlaceholder"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                required
+                type="text"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label
+                data-i18n="phoneNumber"
+                for="phone"
+            >
+                Phone Number *
+            </label>
+
+            <input
+                data-i18n-placeholder="phonePlaceholder"
+                id="phone"
+                name="phone"
+                placeholder="09XXXXXXXX"
+                required
+                type="tel"
+            >
+
+        </div>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label
+            data-i18n="telegramUsername"
+            for="telegram"
+        >
+            Telegram Username (optional)
+        </label>
+
+        <input
+            data-i18n-placeholder="telegramPlaceholder"
+            id="telegram"
+            name="telegram"
+            placeholder="@username"
+            type="text"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- DELIVERY INFORMATION -->
+
+<section class="checkout-section">
+
+    <h2>
+        📍 Delivery Information
+    </h2>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label for="city">
+                City *
+            </label>
+
+            <input
+                id="city"
+                name="city"
+                required
+                placeholder="City"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="area">
+                Area / Sub-city *
+            </label>
+
+            <input
+                id="area"
+                name="area"
+                required
+                placeholder="Area"
+            >
+
+        </div>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="address">
+            Delivery Address *
+        </label>
+
+        <textarea
+            id="address"
+            name="address"
+            required
+            placeholder="Street, house, landmark, etc."
+        ></textarea>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="deliveryNote">
+            Delivery Note (optional)
+        </label>
+
+        <textarea
+            id="deliveryNote"
+            name="deliveryNote"
+            placeholder="Any helpful delivery note"
+        ></textarea>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAYMENT INFORMATION -->
+
+<section class="checkout-section">
+
+    <h2>
+        💳 Payment Method
+    </h2>
+
+
+    <!-- TELEBIRR -->
+
+    <label class="payment-option">
+
+        <input
+            name="payment"
+            type="radio"
+            value="Telebirr"
+            required
+        >
+
+        <div class="payment-option-content">
+
+            <strong>
+                📱 Telebirr
+            </strong>
+
+            <p>
+                Pay using Telebirr.
+            </p>
+
+            <div class="payment-details">
+
+                <p>
+                    <strong>Phone Number:</strong>
+                    <span id="telebirrNumber">
+                        Loading...
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Account Name:</strong>
+                    <span id="telebirrName">
+                        Loading...
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Amount:</strong>
+                    <span class="payment-amount">
+                        — ETB
+                    </span>
+                </p>
+
+                <p class="payment-note">
+                    Send the exact amount shown above.
+                    Then enter your transaction/reference
+                    number and upload your receipt below.
+                </p>
+
+            </div>
+
+        </div>
+
+    </label>
+
+
+
+    <!-- CBE BIRR -->
+
+    <label class="payment-option">
+
+        <input
+            name="payment"
+            type="radio"
+            value="CBE Birr"
+        >
+
+        <div class="payment-option-content">
+
+            <strong>
+                🏦 CBE Birr
+            </strong>
+
+            <p>
+                Pay using CBE Birr.
+            </p>
+
+            <div class="payment-details">
+
+                <p>
+                    <strong>Account Number:</strong>
+                    <span id="cbeNumber">
+                        Loading...
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Account Name:</strong>
+                    <span id="cbeName">
+                        Loading...
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Amount:</strong>
+                    <span class="payment-amount">
+                        — ETB
+                    </span>
+                </p>
+
+                <p class="payment-note">
+                    Send the exact amount shown above.
+                    Then enter your transaction/reference
+                    number and upload your receipt below.
+                </p>
+
+            </div>
+
+        </div>
+
+    </label>
+
+
+
+    <!-- BANK TRANSFER -->
+
+    <label class="payment-option">
+
+        <input
+            name="payment"
+            type="radio"
+            value="Bank Transfer"
+        >
+
+        <div class="payment-option-content">
+
+            <strong>
+                🏦 Bank Transfer
+            </strong>
+
+            <p>
+                Pay through bank transfer.
+            </p>
+
+            <div class="payment-details">
+
+                <p>
+                    <strong>Bank:</strong>
+                    <span id="bankName">
+                        Loading...
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Account Name:</strong>
+                    <span id="bankAccountName">
+                        Loading...
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Account Number:</strong>
+                    <span id="bankAccountNumber">
+                        Loading...
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Amount:</strong>
+                    <span class="payment-amount">
+                        — ETB
+                    </span>
+                </p>
+
+                <p class="payment-note">
+                    Send the exact amount shown above.
+                    Then enter your transaction/reference
+                    number and upload your receipt below.
+                </p>
+
+            </div>
+
+        </div>
+
+    </label>
+
+
+
+    <!-- PAYMENT PROOF -->
+
+    <div
+        id="paymentProofBox"
+        class="payment-proof-box"
+        style="display:none"
+    >
+
+        <h3>
+            🧾 Payment Confirmation
+        </h3>
+
+        <p>
+            After you make the payment, enter the
+            transaction/reference number and upload
+            your payment receipt.
+        </p>
+
+        <label for="paymentReference">
+            Transaction / Reference Number *
+        </label>
+
+        <input
+            id="paymentReference"
+            name="paymentReference"
+            type="text"
+            placeholder="Example: TXN123456"
+        >
+
+        <label for="paymentReceipt">
+            Payment Receipt *
+        </label>
+
+        <input
+            id="paymentReceipt"
+            name="paymentReceipt"
+            type="file"
+            accept="image/*,.pdf"
+        >
+
+        <p class="payment-proof-note">
+            Never enter your PIN, password, or OTP.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ORDER SUMMARY -->
+
+<section class="checkout-section">
+
+    <h2 data-i18n="orderSummary">
+        🛍️ Order Summary
+    </h2>
+
+    <!-- PRODUCTS FROM CART APPEAR HERE -->
+
+    <div id="checkoutItems">
+        <p>Loading your order...</p>
+    </div>
+
+
+    <div class="checkout-total">
+
+        <span data-i18n="total">
+            Total
+        </span>
+
+        <strong id="checkoutTotal">
+            0 ETB
+        </strong>
+
+    </div>
+
+</section>
+
+
+
+<!-- SUBMIT -->
+
+<button
+    class="place-order-button"
+    data-i18n="placeOrder"
+    type="submit"
+>
+    Place Order →
+</button>
+
+
+</form>
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h2>
+                Juju's <span>Brand Clothing</span>
+            </h2>
+
+            <p data-i18n="fashionDelivered">
+                Fashion &amp; more, delivered to you.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3 data-i18n="contact">
+                Contact
+            </h3>
+
+            <p data-i18n="telegramContact">
+                Telegram: @jujusbrand
+            </p>
+
+            <p data-i18n="ethiopia">
+                Ethiopia
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <p class="copyright" data-i18n="copyright">
+        © 2026 Juju's Brand Clothing. All rights reserved.
+    </p>
+
+</footer>
+
+
+
+<!-- CHECKOUT JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =========================
+       ELEMENTS
+    ========================= */
+
+    const box =
+        document.getElementById("paymentProofBox");
+
+    const radios =
+        document.querySelectorAll(
+            'input[name="payment"]'
+        );
+
+    const amountElements =
+        document.querySelectorAll(
+            ".payment-amount"
+        );
+
+    const checkoutItems =
+        document.getElementById("checkoutItems");
+
+    const checkoutTotal =
+        document.getElementById("checkoutTotal");
+
+
+
+    /* =========================
+       ESCAPE HTML
+    ========================= */
+
+    function esc(value) {
+
+        return String(value ?? "").replace(
+            /[&<>"']/g,
+            function (m) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[m];
+
+            }
+        );
+
+    }
+
+
+
+    /* =========================
+       PRODUCT IMAGE
+    ========================= */
+
+    function picture(value, name) {
+
+        if (!value) {
+            return "🛍️";
+        }
+
+        const image =
+            String(value).trim();
+
+
+        if (
+            image.startsWith("data:image/")
+        ) {
+
+            return `
+                <img
+                    src="${esc(image)}"
+                    alt="${esc(name)}"
+                    style="
+                        width:80px;
+                        height:80px;
+                        object-fit:cover;
+                        border-radius:10px;
+                        display:block;
+                    "
+                >
+            `;
+
+        }
+
+
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://") ||
+            image.startsWith("/") ||
+            image.startsWith("images/") ||
+            image.startsWith("./images/")
+        ) {
+
+            return `
+                <img
+                    src="${esc(image)}"
+                    alt="${esc(name)}"
+                    style="
+                        width:80px;
+                        height:80px;
+                        object-fit:cover;
+                        border-radius:10px;
+                        display:block;
+                    "
+                >
+            `;
+
+        }
+
+
+        return esc(image);
+
+    }
+
+
+
+    /* =========================
+       LOAD CART
+    ========================= */
+
+    function loadCheckoutCart() {
+
+        let cart = [];
+
+        try {
+
+            cart =
+                JSON.parse(
+                    localStorage.getItem("jujuCart")
+                ) || [];
+
+        } catch {
+
+            cart = [];
+
+        }
+
+
+        if (!cart.length) {
+
+            checkoutItems.innerHTML =
+                "<p>Your cart is empty.</p>";
+
+            checkoutTotal.textContent =
+                "0 ETB";
+
+            return 0;
+
+        }
+
+
+        let total = 0;
+
+
+        checkoutItems.innerHTML = "";
+
+
+        cart.forEach(function (item) {
+
+            const price =
+                Number(item.price) || 0;
+
+            const quantity =
+                Number(item.quantity) || 1;
+
+            const subtotal =
+                price * quantity;
+
+            total += subtotal;
+
+
+            const row =
+                document.createElement("div");
+
+            row.className =
+                "checkout-cart-item";
+
+
+            row.innerHTML = `
+
+                <div
+                    class="checkout-cart-image"
+                    style="
+                        width:80px;
+                        height:80px;
+                        overflow:hidden;
+                        border-radius:10px;
+                        flex-shrink:0;
+                    "
+                >
+                    ${picture(
+                        item.image,
+                        item.name
+                    )}
+                </div>
+
+                <div
+                    class="checkout-cart-info"
+                    style="flex:1"
+                >
+
+                    <h3>
+                        ${esc(item.name)}
+                    </h3>
+
+                    <p>
+                        ${price.toLocaleString()} ETB
+                    </p>
+
+                    <p>
+                        Quantity: ${quantity}
+                    </p>
+
+                </div>
+
+                <strong>
+                    ${subtotal.toLocaleString()} ETB
+                </strong>
+
+            `;
+
+
+            checkoutItems.appendChild(row);
+
+        });
+
+
+        checkoutTotal.textContent =
+            total.toLocaleString() + " ETB";
+
+
+        amountElements.forEach(
+            function (element) {
+
+                element.textContent =
+                    total.toLocaleString() +
+                    " ETB";
+
+            }
+        );
+
+
+        return total;
+
+    }
+
+
+
+    /* =========================
+       PAYMENT SETTINGS
+    ========================= */
+
+    async function loadPaymentSettings() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/payment-settings"
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Could not load payment settings."
+                );
+
+            }
+
+
+            const settings =
+                await response.json();
+
+
+            document.getElementById(
+                "telebirrNumber"
+            ).textContent =
+                settings.telebirr?.number ||
+                "Not available";
+
+
+            document.getElementById(
+                "telebirrName"
+            ).textContent =
+                settings.telebirr?.name ||
+                "Not available";
+
+
+            document.getElementById(
+                "cbeNumber"
+            ).textContent =
+                settings.cbeBirr?.number ||
+                "Not available";
+
+
+            document.getElementById(
+                "cbeName"
+            ).textContent =
+                settings.cbeBirr?.name ||
+                "Not available";
+
+
+            document.getElementById(
+                "bankName"
+            ).textContent =
+                settings.bank?.name ||
+                "Not available";
+
+
+            document.getElementById(
+                "bankAccountNumber"
+            ).textContent =
+                settings.bank?.accountNumber ||
+                "Not available";
+
+
+            document.getElementById(
+                "bankAccountName"
+            ).textContent =
+                settings.bank?.accountName ||
+                "Not available";
+
+        } catch (error) {
+
+            console.error(
+                "Payment settings error:",
+                error
+            );
+
+        }
+
+    }
+
+
+
+    /* =========================
+       PAYMENT SELECTION
+    ========================= */
+
+    function updatePayment() {
+
+        const selected =
+            document.querySelector(
+                'input[name="payment"]:checked'
+            );
+
+
+        if (!selected) {
+
+            box.style.display = "none";
+
+            return;
+
+        }
+
+
+        box.style.display = "block";
+
+        loadCheckoutCart();
+
+    }
+
+
+    radios.forEach(
+        function (radio) {
+
+            radio.addEventListener(
+                "change",
+                updatePayment
+            );
+
+        }
+    );
+
+
+
+    /* =========================
+       START
+    ========================= */
+
+    loadCheckoutCart();
+
+    loadPaymentSettings();
+
+});
+
+</script>
+
+
+<script src="js/app.js"></script>
+
+<script src="js/language.js"></script>
+
+</body>
+</html>

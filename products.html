@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shop | Juju's Brand Clothing</title>
+<link href="css/style.css" rel="stylesheet"/><link rel="icon" href="favicon.svg"/>
+</head>
+<body>
+<!-- Navigation -->
+<header>
+<nav class="navbar">
+<a class="logo" href="index.html">
+                Juju's <span>Brand Clothing</span>
+</a>
+<ul class="nav-links">
+<li><a data-i18n="home" href="index.html">Home</a></li>
+<li><a data-i18n="shop" href="products.html">Shop</a></li>
+<li><a data-i18n="about" href="index.html#about">About</a></li>
+<li><a data-i18n="contact" href="index.html#contact">Contact</a></li>
+</ul>
+<div class="language-switcher">
+<span>🌐</span>
+<select aria-label="Language" onchange="changeLanguage(this.value)">
+<option value="en">
+            English
+        </option>
+<option value="am">
+            አማርኛ
+        </option>
+</select>
+</div>
+<a class="cart" data-i18n="cart" href="cart.html">
+                🛒 Cart
+            </a>
+</nav>
+</header>
+<!-- Shop Header -->
+<section class="shop-header">
+<p class="small-title">JUJU'S BRAND CLOTHING</p>
+<h1 data-i18n="findSomething">Find something you love.</h1>
+<p data-i18n="exploreCollection">
+            Explore our collection of clothes, bags, shoes and more.
+        </p>
+</section>
+<!-- Products -->
+<main class="shop-container">
+<!-- Search and Categories -->
+<div class="shop-controls">
+<input data-i18n-placeholder="searchProducts" id="searchInput" placeholder="Search products..." type="text"/>
+<div class="category-buttons">
+<button class="category-btn active" data-category="all" data-i18n="all">
+                    All
+                </button>
+<button class="category-btn" data-category="clothes" data-i18n="clothes">
+                    Clothes
+                </button>
+<button class="category-btn" data-category="bags" data-i18n="bags">
+                    Bags
+                </button>
+<button class="category-btn" data-category="shoes" data-i18n="shoes">
+                    Shoes
+                </button>
+<button class="category-btn" data-category="other" data-i18n="other">
+                    Other
+                </button>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="product-grid" id="productGrid"><p>Loading products...</p></div>
+</main>
+<!-- Telegram -->
+<section class="telegram-section">
+<div>
+<p class="small-title" data-i18n="stayUpdated">
+                STAY UPDATED
+            </p>
+<h2 data-i18n="telegramTitle">See our latest products on Telegram.</h2>
+<p data-i18n="telegramDescription">
+                Join the Juju's Brand Clothing Telegram group
+                to see new products, updates and offers.
+            </p>
+</div>
+<a class="telegram-button" data-i18n="joinTelegram" href="https://t.me/jujusbrand" target="_blank">
+            Join Telegram →
+        </a>
+</section>
+<!-- Footer -->
+<footer>
+<div class="footer-content">
+<div>
+<h2>
+                    Juju's <span>Brand Clothing</span>
+</h2>
+<p data-i18n="fashionDelivered">
+                    Fashion &amp; more, delivered to you.
+                </p>
+</div>
+<div>
+<h3 data-i18n="contact">Contact</h3>
+<p data-i18n="telegramContact">
+                    Telegram: @jujusbrand
+                </p>
+<p data-i18n="ethiopia">
+                    Ethiopia
+                </p>
+</div>
+</div>
+<p class="copyright" data-i18n="copyright">
+            © 2026 Juju's Brand Clothing. All rights reserved.
+        </p>
+</footer>
+<script src="js/products.js"></script>
+
+<script src="js/language.js"></script></body>
+</html>

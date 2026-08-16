@@ -1,0 +1,1994 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Juju's Brand Clothing | Admin</title>
+
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.admin-wrap{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.admin-card{
+    background:#fff;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+    margin-bottom:20px;
+}
+
+.admin-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+}
+
+.admin-input,
+.admin-select{
+    width:100%;
+    box-sizing:border-box;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.admin-button{
+    border:0;
+    border-radius:10px;
+    padding:11px 15px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.primary{
+    background:#171717;
+    color:#fff;
+}
+
+.muted{
+    background:#eee;
+    color:#111;
+}
+
+.danger{
+    background:#b42318;
+    color:#fff;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:65px 1fr 110px 160px 100px;
+    gap:10px;
+    align-items:center;
+    border-top:1px solid #eee;
+    padding:14px 0;
+}
+
+.thumb{
+    width:58px;
+    height:58px;
+    border-radius:10px;
+    background:#f4f4f4;
+    display:grid;
+    place-items:center;
+    font-size:28px;
+    overflow:hidden;
+}
+
+.thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.in{
+    color:#16794c;
+    font-weight:700;
+}
+
+.out{
+    color:#b42318;
+    font-weight:700;
+}
+
+.login{
+    max-width:420px;
+    margin:90px auto;
+}
+
+.msg{
+    padding:10px;
+    border-radius:9px;
+    background:#f4f4f4;
+    margin-top:12px;
+}
+
+.order-card{
+    border:1px solid #eee;
+    box-shadow:none;
+}
+
+.order-section{
+    margin-top:15px;
+    padding-top:15px;
+    border-top:1px solid #eee;
+}
+
+.order-section h4{
+    margin:0 0 8px;
+}
+
+.order-info p{
+    margin:6px 0;
+}
+
+.order-address{
+    background:#f7f4ff;
+    border-radius:12px;
+    padding:14px;
+    margin-top:10px;
+}
+
+.order-address strong{
+    display:inline-block;
+    min-width:90px;
+}
+
+.order-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:16px;
+}
+
+.receipt-link{
+    display:inline-block;
+    margin-top:6px;
+    font-weight:700;
+}
+
+
+/* =========================================
+   ADMIN CATEGORY NAVIGATION
+========================================= */
+
+.admin-navigation{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:25px;
+}
+
+.admin-nav-button{
+    border:0;
+    border-radius:16px;
+    padding:20px 12px;
+    cursor:pointer;
+    background:#f1f1f1;
+    color:#171717;
+    font-size:16px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.admin-nav-button:hover{
+    transform:translateY(-2px);
+}
+
+.admin-nav-button.active{
+    background:#171717;
+    color:#fff;
+}
+
+
+/* =========================================
+   ADMIN PANELS
+========================================= */
+
+.admin-panel{
+    display:none;
+}
+
+.admin-panel.active{
+    display:block;
+}
+
+
+/* =========================================
+   PAYMENT ACCOUNT CARDS
+========================================= */
+
+.payment-admin-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.payment-admin-card{
+    border:1px solid #eee;
+    border-radius:16px;
+    padding:18px;
+    background:#fafafa;
+}
+
+.payment-admin-card h3{
+    margin-top:0;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:800px){
+
+    .row{
+        grid-template-columns:60px 1fr;
+    }
+
+    .row>*:nth-child(n+3){
+        grid-column:2;
+    }
+
+    .admin-navigation{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav class="navbar">
+
+<a class="logo" href="index.html">
+    Juju's <span>Brand Clothing</span>
+</a>
+
+<button
+    id="logout"
+    class="admin-button muted"
+    style="display:none"
+>
+    Log out
+</button>
+
+</nav>
+
+</header>
+
+
+
+<main class="admin-wrap">
+
+
+<!-- =========================================
+     LOGIN
+========================================= -->
+
+<section
+    id="login"
+    class="admin-card login"
+>
+
+<p class="small-title">
+    OWNER ACCESS
+</p>
+
+<h1>
+    Juju's Admin
+</h1>
+
+<p>
+    Two separate owner accounts can manage
+    the same catalog.
+</p>
+
+
+<input
+    id="username"
+    class="admin-input"
+    placeholder="Username"
+    autocomplete="username"
+>
+
+
+<input
+    id="password"
+    class="admin-input"
+    type="password"
+    placeholder="Password"
+    autocomplete="current-password"
+    style="margin-top:10px"
+>
+
+
+<button
+    id="loginBtn"
+    class="admin-button primary"
+    style="margin-top:10px;width:100%"
+>
+    Log in
+</button>
+
+
+<div
+    id="loginMsg"
+    class="msg"
+    hidden
+></div>
+
+</section>
+
+
+
+<!-- =========================================
+     ADMIN APP
+========================================= -->
+
+<div id="app" hidden>
+
+
+<!-- =========================================
+     ADMIN HEADER
+========================================= -->
+
+<section class="admin-card">
+
+<p class="small-title">
+    JUJU'S BRAND CLOTHING
+</p>
+
+<h1>
+    Admin Dashboard
+</h1>
+
+<p>
+    Signed in as
+    <strong id="who"></strong>
+</p>
+
+
+<!-- =========================================
+     THREE CATEGORIES
+========================================= -->
+
+<div class="admin-navigation">
+
+<button
+    class="admin-nav-button active"
+    data-panel="paymentsPanel"
+>
+    💳<br>
+    Payments
+</button>
+
+
+<button
+    class="admin-nav-button"
+    data-panel="productsPanel"
+>
+    👗<br>
+    Products
+</button>
+
+
+<button
+    class="admin-nav-button"
+    data-panel="ordersPanel"
+>
+    🛍️<br>
+    Orders
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================
+     PAYMENTS PANEL
+========================================= -->
+
+<section
+    id="paymentsPanel"
+    class="admin-panel active"
+>
+
+
+<div class="admin-card">
+
+<p class="small-title">
+    PAYMENT MANAGEMENT
+</p>
+
+<h2>
+    💳 Payment Accounts
+</h2>
+
+<p>
+    These are the payment methods customers
+    see during checkout.
+</p>
+
+
+<div class="payment-admin-grid">
+
+
+<!-- TELEBIRR -->
+
+<div class="payment-admin-card">
+
+<h3>
+    📱 Telebirr
+</h3>
+
+<p>
+    <strong>Phone Number:</strong>
+</p>
+
+<input
+    id="telebirrNumber"
+    class="admin-input"
+    placeholder="Telebirr phone number"
+>
+
+
+<p>
+    <strong>Account Name:</strong>
+</p>
+
+<input
+    id="telebirrName"
+    class="admin-input"
+    placeholder="Account name"
+>
+
+</div>
+
+
+
+<!-- CBE BIRR -->
+
+<div class="payment-admin-card">
+
+<h3>
+    🏦 CBE Birr
+</h3>
+
+<p>
+    <strong>Account Number:</strong>
+</p>
+
+<input
+    id="cbeNumber"
+    class="admin-input"
+    placeholder="CBE Birr number"
+>
+
+
+<p>
+    <strong>Account Name:</strong>
+</p>
+
+<input
+    id="cbeName"
+    class="admin-input"
+    placeholder="Account name"
+>
+
+</div>
+
+
+
+<!-- BANK -->
+
+<div class="payment-admin-card">
+
+<h3>
+    🏦 Bank Transfer
+</h3>
+
+<p>
+    <strong>Bank Name:</strong>
+</p>
+
+<input
+    id="bankName"
+    class="admin-input"
+    placeholder="Bank name"
+>
+
+
+<p>
+    <strong>Account Number:</strong>
+</p>
+
+<input
+    id="bankAccountNumber"
+    class="admin-input"
+    placeholder="Account number"
+>
+
+
+<p>
+    <strong>Account Name:</strong>
+</p>
+
+<input
+    id="bankAccountName"
+    class="admin-input"
+    placeholder="Account name"
+>
+
+</div>
+
+</div>
+
+
+<button
+    id="savePaymentSettings"
+    class="admin-button primary"
+    style="margin-top:20px"
+>
+    💾 Save Payment Settings
+</button>
+
+
+<div
+    id="paymentMsg"
+    class="msg"
+    hidden
+></div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================
+     PRODUCTS PANEL
+========================================= -->
+
+<section
+    id="productsPanel"
+    class="admin-panel"
+>
+
+
+<!-- ADD PRODUCT -->
+
+<section class="admin-card">
+
+<p class="small-title">
+    PRODUCT MANAGEMENT
+</p>
+
+<h2>
+    Add a product
+</h2>
+
+
+<form id="form">
+
+<div class="admin-grid">
+
+
+<input
+    id="name"
+    class="admin-input"
+    required
+    placeholder="Product name"
+>
+
+
+<input
+    id="price"
+    class="admin-input"
+    required
+    type="number"
+    min="0"
+    placeholder="Price in ETB"
+>
+
+
+<select
+    id="category"
+    class="admin-select"
+>
+
+<option value="clothes">
+    Clothes
+</option>
+
+<option value="bags">
+    Bags
+</option>
+
+<option value="shoes">
+    Shoes
+</option>
+
+<option value="other">
+    Other
+</option>
+
+</select>
+
+
+<input
+    id="image"
+    class="admin-input"
+    placeholder="Image path, URL, or emoji"
+>
+
+</div>
+
+
+<button
+    class="admin-button primary"
+    style="margin-top:12px"
+>
+    ＋ Add Product
+</button>
+
+</form>
+
+
+<div
+    id="formMsg"
+    class="msg"
+    hidden
+></div>
+
+</section>
+
+
+
+<!-- PRODUCT LIST -->
+
+<section class="admin-card">
+
+<div
+    style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+    "
+>
+
+<div>
+
+<p class="small-title">
+    CATALOG
+</p>
+
+<h2>
+    Products
+</h2>
+
+</div>
+
+
+<button
+    id="refresh"
+    class="admin-button muted"
+>
+    Refresh
+</button>
+
+</div>
+
+
+<div id="list">
+    <p>Loading products...</p>
+</div>
+
+</section>
+
+</section>
+
+
+
+<!-- =========================================
+     ORDERS PANEL
+========================================= -->
+
+<section
+    id="ordersPanel"
+    class="admin-panel"
+>
+
+
+<section class="admin-card">
+
+<div
+    style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+    "
+>
+
+<div>
+
+<p class="small-title">
+    ORDERS
+</p>
+
+<h2>
+    🛍️ Customer Orders
+</h2>
+
+</div>
+
+
+<button
+    id="refreshOrders"
+    class="admin-button muted"
+>
+    Refresh Orders
+</button>
+
+</div>
+
+
+<div id="ordersList">
+
+<p>
+    Loading orders...
+</p>
+
+</div>
+
+</section>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+
+<script>
+
+/* =========================================
+   BASIC HELPERS
+========================================= */
+
+const $ = function(selector){
+    return document.querySelector(selector);
+};
+
+
+async function api(url, options = {}){
+
+    const response = await fetch(
+        url,
+        {
+            ...options,
+
+            headers:{
+                "Content-Type":"application/json",
+                ...(options.headers || {})
+            }
+        }
+    );
+
+
+    const data =
+        await response.json().catch(function(){
+            return {};
+        });
+
+
+    if(!response.ok){
+
+        throw new Error(
+            data.message ||
+            "Request failed"
+        );
+
+    }
+
+
+    return data;
+}
+
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function esc(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+function img(value, alt){
+
+    if(!value){
+        return "🛍️";
+    }
+
+
+    const image =
+        String(value).trim();
+
+
+    if(
+        image.startsWith("data:image/")
+    ){
+
+        return `
+            <img
+                src="${esc(image)}"
+                alt="${esc(alt || "Product")}"
+            >
+        `;
+
+    }
+
+
+    if(
+        /^https?:\/\//i.test(image) ||
+        image.startsWith("images/") ||
+        image.startsWith("./images/") ||
+        image.startsWith("/")
+    ){
+
+        return `
+            <img
+                src="${esc(image)}"
+                alt="${esc(alt || "Product")}"
+            >
+        `;
+
+    }
+
+
+    return esc(image);
+
+}
+
+
+
+/* =========================================
+   SHOW ADMIN
+========================================= */
+
+function show(username){
+
+    $("#login").hidden = true;
+
+    $("#app").hidden = false;
+
+    $("#logout").style.display = "block";
+
+    $("#who").textContent = username;
+
+
+    load();
+
+    loadOrders();
+
+    loadPaymentSettings();
+
+}
+
+
+
+/* =========================================
+   LOGIN
+========================================= */
+
+async function check(){
+
+    try{
+
+        const data =
+            await api(
+                "/api/admin/me"
+            );
+
+        show(data.username);
+
+    }catch(error){
+
+    }
+
+}
+
+
+
+$("#loginBtn").onclick =
+async function(){
+
+    try{
+
+        const data =
+            await api(
+                "/api/login",
+                {
+                    method:"POST",
+
+                    body:JSON.stringify({
+
+                        username:
+                            $("#username")
+                                .value
+                                .trim()
+                                .toLowerCase(),
+
+                        password:
+                            $("#password").value
+
+                    })
+                }
+            );
+
+
+        $("#loginMsg").hidden = true;
+
+        show(data.username);
+
+    }catch(error){
+
+        $("#loginMsg").textContent =
+            error.message;
+
+        $("#loginMsg").hidden = false;
+
+    }
+
+};
+
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+$("#logout").onclick =
+async function(){
+
+    try{
+
+        await api(
+            "/api/logout",
+            {
+                method:"POST"
+            }
+        );
+
+    }finally{
+
+        location.reload();
+
+    }
+
+};
+
+
+
+/* =========================================
+   ADMIN NAVIGATION
+========================================= */
+
+document
+    .querySelectorAll(".admin-nav-button")
+    .forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                document
+                    .querySelectorAll(
+                        ".admin-nav-button"
+                    )
+                    .forEach(function(btn){
+
+                        btn.classList.remove(
+                            "active"
+                        );
+
+                    });
+
+
+                document
+                    .querySelectorAll(
+                        ".admin-panel"
+                    )
+                    .forEach(function(panel){
+
+                        panel.classList.remove(
+                            "active"
+                        );
+
+                    });
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                const panel =
+                    document.getElementById(
+                        button.dataset.panel
+                    );
+
+
+                if(panel){
+
+                    panel.classList.add(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+    });
+
+
+
+/* =========================================
+   PAYMENT SETTINGS
+========================================= */
+
+async function loadPaymentSettings(){
+
+    try{
+
+        const settings =
+            await api(
+                "/api/payment-settings"
+            );
+
+
+        $("#telebirrNumber").value =
+            settings.telebirr?.number || "";
+
+        $("#telebirrName").value =
+            settings.telebirr?.name || "";
+
+
+        $("#cbeNumber").value =
+            settings.cbeBirr?.number || "";
+
+        $("#cbeName").value =
+            settings.cbeBirr?.name || "";
+
+
+        $("#bankName").value =
+            settings.bank?.name || "";
+
+        $("#bankAccountNumber").value =
+            settings.bank?.accountNumber || "";
+
+        $("#bankAccountName").value =
+            settings.bank?.accountName || "";
+
+    }catch(error){
+
+        console.error(
+            "Payment settings:",
+            error
+        );
+
+    }
+
+}
+
+
+
+$("#savePaymentSettings").onclick =
+async function(){
+
+    try{
+
+        await api(
+            "/api/payment-settings",
+            {
+                method:"POST",
+
+                body:JSON.stringify({
+
+                    telebirr:{
+                        number:
+                            $("#telebirrNumber").value.trim(),
+
+                        name:
+                            $("#telebirrName").value.trim()
+                    },
+
+
+                    cbeBirr:{
+                        number:
+                            $("#cbeNumber").value.trim(),
+
+                        name:
+                            $("#cbeName").value.trim()
+                    },
+
+
+                    bank:{
+                        name:
+                            $("#bankName").value.trim(),
+
+                        accountNumber:
+                            $("#bankAccountNumber")
+                                .value
+                                .trim(),
+
+                        accountName:
+                            $("#bankAccountName")
+                                .value
+                                .trim()
+                    }
+
+                })
+            }
+        );
+
+
+        $("#paymentMsg").textContent =
+            "Payment settings saved successfully.";
+
+        $("#paymentMsg").hidden = false;
+
+    }catch(error){
+
+        $("#paymentMsg").textContent =
+            error.message;
+
+        $("#paymentMsg").hidden = false;
+
+    }
+
+};
+
+
+
+/* =========================================
+   LOAD PRODUCTS
+========================================= */
+
+async function load(){
+
+    const list =
+        $("#list");
+
+
+    list.innerHTML =
+        "<p>Loading products...</p>";
+
+
+    try{
+
+        const products =
+            await api(
+                "/api/admin/products"
+            );
+
+
+        if(
+            !products ||
+            products.length === 0
+        ){
+
+            list.innerHTML =
+                "<p>No products yet.</p>";
+
+            return;
+
+        }
+
+
+        list.innerHTML =
+            products
+                .map(function(product){
+
+                    const stock =
+                        product.inStock !== false;
+
+
+                    return `
+
+                    <div class="row">
+
+                        <div class="thumb">
+                            ${img(
+                                product.image,
+                                product.name
+                            )}
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                ${esc(product.name)}
+                            </strong>
+
+                            <div>
+                                ${esc(
+                                    product.category ||
+                                    "other"
+                                )}
+
+                                ·
+
+                                ${Number(
+                                    product.price || 0
+                                ).toLocaleString()}
+
+                                ETB
+                            </div>
+
+                        </div>
+
+
+                        <div class="${stock ? "in" : "out"}">
+
+                            ${
+                                stock
+                                ? "In stock"
+                                : "Sold out"
+                            }
+
+                        </div>
+
+
+                        <button
+                            class="admin-button muted"
+                            onclick="
+                                stock(
+                                    '${esc(product.id)}',
+                                    ${!stock}
+                                )
+                            "
+                        >
+
+                            ${
+                                stock
+                                ? "Mark sold out"
+                                : "Mark in stock"
+                            }
+
+                        </button>
+
+
+                        <button
+                            class="admin-button danger"
+                            onclick="
+                                removeP(
+                                    '${esc(product.id)}'
+                                )
+                            "
+                        >
+                            Remove
+                        </button>
+
+                    </div>
+
+                    `;
+
+                })
+                .join("");
+
+    }catch(error){
+
+        console.error(error);
+
+        list.innerHTML = `
+            <p>
+                Could not load products:
+                ${esc(error.message)}
+            </p>
+        `;
+
+    }
+
+}
+
+
+
+/* =========================================
+   ADD PRODUCT
+========================================= */
+
+$("#form").onsubmit =
+async function(event){
+
+    event.preventDefault();
+
+
+    try{
+
+        await api(
+            "/api/admin/products",
+            {
+                method:"POST",
+
+                body:JSON.stringify({
+
+                    name:
+                        $("#name")
+                            .value
+                            .trim(),
+
+                    price:
+                        $("#price").value,
+
+                    category:
+                        $("#category").value,
+
+                    image:
+                        $("#image")
+                            .value
+                            .trim()
+
+                })
+            }
+        );
+
+
+        event.target.reset();
+
+
+        $("#formMsg").textContent =
+            "Product added successfully.";
+
+        $("#formMsg").hidden = false;
+
+
+        load();
+
+    }catch(error){
+
+        $("#formMsg").textContent =
+            error.message;
+
+        $("#formMsg").hidden = false;
+
+    }
+
+};
+
+
+
+/* =========================================
+   STOCK
+========================================= */
+
+async function stock(id,inStock){
+
+    try{
+
+        await api(
+            "/api/admin/products/" +
+            encodeURIComponent(id),
+
+            {
+                method:"PATCH",
+
+                body:JSON.stringify({
+                    inStock:inStock
+                })
+            }
+        );
+
+
+        load();
+
+    }catch(error){
+
+        alert(error.message);
+
+    }
+
+}
+
+
+
+/* =========================================
+   REMOVE PRODUCT
+========================================= */
+
+async function removeP(id){
+
+    if(
+        !confirm(
+            "Remove this product?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        await api(
+            "/api/admin/products/" +
+            encodeURIComponent(id),
+
+            {
+                method:"DELETE"
+            }
+        );
+
+
+        load();
+
+    }catch(error){
+
+        alert(error.message);
+
+    }
+
+}
+
+
+
+/* =========================================
+   LOAD ORDERS
+========================================= */
+
+async function loadOrders(){
+
+    const box =
+        $("#ordersList");
+
+
+    if(!box){
+        return;
+    }
+
+
+    box.innerHTML =
+        "<p>Loading orders...</p>";
+
+
+    try{
+
+        const orders =
+            await api(
+                "/api/admin/orders"
+            );
+
+
+        if(
+            !orders ||
+            orders.length === 0
+        ){
+
+            box.innerHTML =
+                "<p>No orders yet.</p>";
+
+            return;
+
+        }
+
+
+        box.innerHTML =
+            orders
+                .slice()
+                .reverse()
+                .map(function(order){
+
+                    const customer =
+                        order.customer || {};
+
+                    const delivery =
+                        order.delivery || {};
+
+                    const items =
+                        order.items || [];
+
+
+                    const productList =
+                        items
+                            .map(function(item){
+
+                                return `
+                                    <li>
+                                        ${esc(
+                                            item.name ||
+                                            "Product"
+                                        )}
+
+                                        ×
+
+                                        ${Number(
+                                            item.quantity || 1
+                                        )}
+                                    </li>
+                                `;
+
+                            })
+                            .join("");
+
+
+                    const receiptHTML =
+                        order.receipt
+                        ? `
+                            <p>
+
+                                <strong>
+                                    🧾 Receipt:
+                                </strong>
+
+                                <br>
+
+                                <a
+                                    class="receipt-link"
+                                    href="/api/receipts/${encodeURIComponent(
+                                        order.receipt.filename || ""
+                                    )}"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    View payment receipt
+                                </a>
+
+                            </p>
+                        `
+                        :
+                        `
+                            <p>
+                                <strong>
+                                    🧾 Receipt:
+                                </strong>
+
+                                No receipt uploaded.
+                            </p>
+                        `;
+
+
+                    return `
+
+                    <div class="admin-card order-card">
+
+                        <h3>
+                            🛍️ Order
+                            ${esc(
+                                order.orderNumber ||
+                                ""
+                            )}
+                        </h3>
+
+
+                        <p>
+
+                            <strong>
+                                Status:
+                            </strong>
+
+                            ${esc(
+                                order.status ||
+                                "new"
+                            )}
+
+                        </p>
+
+
+
+                        <div class="order-section">
+
+                            <h4>
+                                👤 Customer
+                            </h4>
+
+                            <div class="order-info">
+
+                                <p>
+                                    <strong>Name:</strong>
+                                    ${esc(
+                                        customer.name ||
+                                        "Not provided"
+                                    )}
+                                </p>
+
+                                <p>
+                                    <strong>Phone:</strong>
+                                    ${esc(
+                                        customer.phone ||
+                                        "Not provided"
+                                    )}
+                                </p>
+
+
+                                ${
+                                    customer.telegram
+                                    ? `
+                                        <p>
+                                            <strong>
+                                                Telegram:
+                                            </strong>
+
+                                            ${esc(
+                                                customer.telegram
+                                            )}
+                                        </p>
+                                    `
+                                    : ""
+                                }
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="order-section">
+
+                            <h4>
+                                📍 Delivery Information
+                            </h4>
+
+
+                            <div class="order-address">
+
+                                <p>
+                                    <strong>
+                                        City:
+                                    </strong>
+
+                                    ${esc(
+                                        delivery.city ||
+                                        "Not provided"
+                                    )}
+                                </p>
+
+
+                                <p>
+                                    <strong>
+                                        Area:
+                                    </strong>
+
+                                    ${esc(
+                                        delivery.area ||
+                                        "Not provided"
+                                    )}
+                                </p>
+
+
+                                <p>
+                                    <strong>
+                                        Address:
+                                    </strong>
+
+                                    ${esc(
+                                        delivery.address ||
+                                        "Not provided"
+                                    )}
+                                </p>
+
+
+                                ${
+                                    delivery.note
+                                    ? `
+                                        <p>
+
+                                            <strong>
+                                                Note:
+                                            </strong>
+
+                                            ${esc(
+                                                delivery.note
+                                            )}
+
+                                        </p>
+                                    `
+                                    : ""
+                                }
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="order-section">
+
+                            <h4>
+                                📦 Products
+                            </h4>
+
+                            <ul>
+
+                                ${
+                                    productList ||
+                                    "<li>No products</li>"
+                                }
+
+                            </ul>
+
+                        </div>
+
+
+
+                        <div class="order-section">
+
+                            <p>
+
+                                <strong>
+                                    💰 Total:
+                                </strong>
+
+                                ${Number(
+                                    order.total || 0
+                                ).toLocaleString()}
+
+                                ETB
+
+                            </p>
+
+                        </div>
+
+
+
+                        <div class="order-section">
+
+                            <h4>
+                                💳 Payment
+                            </h4>
+
+
+                            <p>
+
+                                <strong>
+                                    Method:
+                                </strong>
+
+                                ${esc(
+                                    order.payment ||
+                                    "Not provided"
+                                )}
+
+                            </p>
+
+
+                            ${
+                                order.paymentReference
+                                ? `
+                                    <p>
+
+                                        <strong>
+                                            Reference:
+                                        </strong>
+
+                                        ${esc(
+                                            order.paymentReference
+                                        )}
+
+                                    </p>
+                                `
+                                : ""
+                            }
+
+
+                            ${receiptHTML}
+
+                        </div>
+
+
+
+                        <div class="order-actions">
+
+                            <button
+                                class="admin-button primary"
+                                onclick="
+                                    orderStatus(
+                                        '${encodeURIComponent(
+                                            order.orderNumber
+                                        )}',
+                                        'confirmed'
+                                    )
+                                "
+                            >
+                                ✅ Confirm Payment
+                            </button>
+
+
+                            <button
+                                class="admin-button muted"
+                                onclick="
+                                    orderStatus(
+                                        '${encodeURIComponent(
+                                            order.orderNumber
+                                        )}',
+                                        'preparing'
+                                    )
+                                "
+                            >
+                                📦 Preparing
+                            </button>
+
+
+                            <button
+                                class="admin-button muted"
+                                onclick="
+                                    orderStatus(
+                                        '${encodeURIComponent(
+                                            order.orderNumber
+                                        )}',
+                                        'delivered'
+                                    )
+                                "
+                            >
+                                🚚 Delivered
+                            </button>
+
+
+                            <button
+                                class="admin-button danger"
+                                onclick="
+                                    orderStatus(
+                                        '${encodeURIComponent(
+                                            order.orderNumber
+                                        )}',
+                                        'rejected'
+                                    )
+                                "
+                            >
+                                ❌ Reject
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    `;
+
+                })
+                .join("");
+
+    }catch(error){
+
+        console.error(
+            "Could not load orders:",
+            error
+        );
+
+
+        box.innerHTML = `
+
+            <div class="msg">
+
+                <strong>
+                    Could not load orders.
+                </strong>
+
+                <br>
+
+                ${esc(
+                    error.message
+                )}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+/* =========================================
+   CHANGE ORDER STATUS
+========================================= */
+
+async function orderStatus(
+    orderNumber,
+    status
+){
+
+    try{
+
+        await api(
+            "/api/admin/orders/" +
+            orderNumber,
+
+            {
+                method:"PATCH",
+
+                body:JSON.stringify({
+                    status:status
+                })
+            }
+        );
+
+
+        loadOrders();
+
+    }catch(error){
+
+        alert(
+            error.message
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+   REFRESH PRODUCTS
+========================================= */
+
+$("#refresh").onclick =
+function(){
+
+    load();
+
+};
+
+
+
+/* =========================================
+   REFRESH ORDERS
+========================================= */
+
+$("#refreshOrders").onclick =
+function(){
+
+    loadOrders();
+
+};
+
+
+
+/* =========================================
+   START
+========================================= */
+
+check();
+
+</script>
+
+</body>
+</html>

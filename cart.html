@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Cart | Juju's Brand Clothing</title>
+<link href="css/style.css" rel="stylesheet"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<!-- Navigation -->
+<header>
+<nav class="navbar">
+<a class="logo" href="index.html">
+                Juju's <span>Brand Clothing</span>
+</a>
+<ul class="nav-links">
+<li>
+<a data-i18n="home" href="index.html">Home</a>
+</li>
+<li>
+<a data-i18n="shop" href="products.html">Shop</a>
+</li>
+<li>
+<a data-i18n="about" href="index.html#about">About</a>
+</li>
+<li>
+<a data-i18n="contact" href="index.html#contact">Contact</a>
+</li>
+</ul>
+<div class="language-switcher">
+<span>🌐</span>
+<select aria-label="Language" onchange="changeLanguage(this.value)">
+<option value="en">
+            English
+        </option>
+<option value="am">
+            አማርኛ
+        </option>
+</select>
+</div>
+<a class="cart" data-i18n="cart" href="cart.html">
+                🛒 Cart
+            </a>
+</nav>
+</header>
+<!-- Cart Header -->
+<section class="cart-header">
+<p class="small-title">
+            JUJU'S BRAND CLOTHING
+        </p>
+<h1 data-i18n="cartTitle">Your Shopping Cart</h1>
+<p data-i18n="cartDescription">
+            Review your items before placing your order.
+        </p>
+</section>
+<!-- Cart -->
+<main class="cart-container">
+<div id="cartItems">
+<!-- Products will appear here -->
+</div>
+<!-- Cart Summary -->
+<div class="cart-summary" id="cartSummary">
+<h2 data-i18n="orderSummary">Order Summary</h2>
+<div class="summary-row">
+<span data-i18n="items">Items</span>
+<span id="itemCount">0</span>
+</div>
+<div class="summary-row total">
+<span data-i18n="total">Total</span>
+<span id="cartTotal">0 ETB</span>
+</div>
+<a class="checkout-button" data-i18n="continueCheckout" href="checkout.html">
+                Continue to Checkout →
+            </a>
+</div>
+<!-- Empty cart message -->
+<div class="empty-cart" id="emptyCart">
+<div class="empty-cart-icon">
+                🛒
+            </div>
+<h2 data-i18n="emptyCart">Your cart is empty</h2>
+<p data-i18n="emptyCartDescription">
+                You haven't added anything to your cart yet.
+            </p>
+<a class="shop-button" data-i18n="startShopping" href="products.html">
+                Start Shopping →
+            </a>
+</div>
+</main>
+<!-- Footer -->
+<footer>
+<div class="footer-content">
+<div>
+<h2>
+                    Juju's <span>Brand Clothing</span>
+</h2>
+<p data-i18n="fashionDelivered">
+                    Fashion &amp; more, delivered to you.
+                </p>
+</div>
+<div>
+<h3 data-i18n="contact">Contact</h3>
+<p data-i18n="telegramContact">
+                    Telegram: @jujusbrand
+                </p>
+<p data-i18n="ethiopia">
+                    Ethiopia
+                </p>
+</div>
+</div>
+<p class="copyright" data-i18n="copyright">
+            © 2026 Juju's Brand Clothing. All rights reserved.
+        </p>
+</footer>
+<script src="js/cart.js"></script>
+
+<script src="js/language.js"></script></body>
+</html>
